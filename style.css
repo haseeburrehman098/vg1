@@ -1,0 +1,151 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffd1dc);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255,255,255,0.8);
+    transform: rotate(45deg);
+    animation: float 8s linear infinite;
+    box-shadow: 0 0 15px rgba(255,255,255,0.9);
+}
+/* Floating Heart Messages (from No button) */
+.heartMessage {
+    position: fixed;
+    color: #ff4b6e;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 999;
+}
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    left: -10px;
+    top: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Box styling */
+.box {
+    background: rgba(255,255,255,0.15);
+    padding: 35px 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    max-width: 420px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.4);
+    width: 90%;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4b6e;
+}
+
+#noBtn {
+    background: #ff4b6e;
+    color: white;
+    position: absolute;
+}
+
+/* Responsive Titles and Text */
+h1, h2 {
+    font-family: 'Great Vibes', cursive;
+    letter-spacing: 1px;
+    font-size: 2em;
+    margin: 10px 0;
+}
+
+p {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    font-size: 1em;
+}
+
+/* Smaller screens adjustments */
+@media (max-width: 480px) {
+    h1, h2 {
+        font-size: 1.5em;
+    }
+    button {
+        font-size: 16px;
+        padding: 10px 18px;
+    }
+}
+/* Return button specific animation */
+#returnBtn {
+    background: #ff4b6e;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: bounce 2s infinite;
+}
+
+/* Hover effect */
+#returnBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #fff;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-8px);
+    }
+    60% {
+        transform: translateY(-4px);
+    }
+}
